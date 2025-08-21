@@ -23,6 +23,10 @@ i.e. `SELECT * FROM {{ ref('my_table')}}`
   
 This ref function also allows to keep track of the lineage, as well as make my code portable, since if someone else will run it, it will take their account name, database name, etc.  
   
+<img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/2b6c3aad-308a-4449-a725-2a435423725c" />
+
+
+  
 ### Semantic Layer  
 This was not in the original dbt product, but I find this innovation maybe the most interesting: dbt is working to build a semantic layer, that essentially allows you to create data models, metrics (= define KPIs) through .yaml files.  
 A data model is essentially a table, from which a user can play like in Tableau or in Excel pivot tables.  
