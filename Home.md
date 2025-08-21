@@ -7,10 +7,10 @@ It's a tool that allows analytics teams to perform data transformations, in SQL,
 I like the idea of exploring a modern tool to perform that task, since in my 25 years of data analytics I have always missed a tool that allowed me to create my own data pipelines. I'm figuring out that this tool will not solve my problem, as it essentially does what data engineers normally do, and have access to do.  
 However, the semantic layer (we'll see it later) seems like a cool idea worth exploring.  
   
-### Courses:  
-[dbt fundamentals](https://learn.getdbt.com/courses/dbt-fundamentals)  
-[semantic layer](https://learn.getdbt.com/learn/course/semantic-layer/)  
-[Jinja and macros](https://learn.getdbt.com/learn/course/jinja-macros-and-packages/welcome-5min/welcome)  
+  ### Courses:  
+    [dbt fundamentals](https://learn.getdbt.com/courses/dbt-fundamentals)  
+    [semantic layer](https://learn.getdbt.com/learn/course/semantic-layer/)  
+    [Jinja and macros](https://learn.getdbt.com/learn/course/jinja-macros-and-packages/welcome-5min/welcome)  
   
 
 So what does dbt do?  
