@@ -8,12 +8,12 @@ I like the idea of exploring a modern tool to perform that task, since in my 25 
 However, the semantic layer (we'll see it later) seems like a cool idea worth exploring.  
   
   ### Courses:  
-    [dbt fundamentals](https://learn.getdbt.com/courses/dbt-fundamentals)  
-    [semantic layer](https://learn.getdbt.com/learn/course/semantic-layer/)  
-    [Jinja and macros](https://learn.getdbt.com/learn/course/jinja-macros-and-packages/welcome-5min/welcome)  
+  - [dbt fundamentals](https://learn.getdbt.com/courses/dbt-fundamentals)  
+  - [semantic layer](https://learn.getdbt.com/learn/course/semantic-layer/)  
+  - [Jinja and macros](https://learn.getdbt.com/learn/course/jinja-macros-and-packages/welcome-5min/welcome)  
   
-
-So what does dbt do?  
+  
+### So what does dbt do?  
 As mentioned, it allows SQL data transformation within the DWH (see the T in ELT or in ETLT).  
 It does so by connecting to cloud datawarehouses (i.e. the big 4, Snowflake, BigQuery, Redshift, Synapse, and others) and using it to store data and execute transformations.  
 dbt also connects to GitHib/GitLab, where the code is saved and versioned.  
