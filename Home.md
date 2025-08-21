@@ -1,6 +1,8 @@
 ### dbt notes
 
-dbt is often associated with Snowflake and I decided to study both together.  
+dbt is a self-service data engineering tool for data analysts/ data scientists.
+It works with cloud data warehouses, so now that I've explored Snowflake, it seems the logical next step.
+
 It's a tool that allows analytics teams to perform data transformations, in SQL, in the (cloud) data warehouse.  
 I like the idea of exploring a modern tool to perform that task, since in my 25 years of data analytics I have always missed a tool that allowed me to create my own data pipelines. I'm figuring out that this tool will not solve my problem, as it essentially does what data engineers normally do, and have access to do.  
 However, the semantic layer (we'll see it later) seems like a cool idea worth exploring.  
@@ -19,13 +21,30 @@ The last thing worth mentioning in the core functionalities of dbt, is the junja
   
 i.e. `SELECT * FROM {{ ref('my_table')}}`  
   
+This ref function also allows to keep track of the lineage, as well as make my code portable, since if someone else will run it, it will take their account name, database name, etc.  
+  
 ### Semantic Layer  
 This was not in the original dbt product, but I find this innovation maybe the most interesting: dbt is working to build a semantic layer, that essentially allows you to create data models, metrics (= define KPIs) through .yaml files.  
 A data model is essentially a table, from which a user can play like in Tableau or in Excel pivot tables.  
 i.e. in the .yaml file, you configure the instructions to calculate revenues, or monthly active users. you then connect the dbt semantic layer to Excel, Tableau, Power BI or others, and the end user can slice and dice data independently, or a data analyst can build a new analysis, that will have revenues or active users consistent with the official definition and the official numbers.  
 This is a big deal, as I've seen many good analyses fail just because some misalignment with the official definition caused mistrust in the whole work.  
 
-
+### Hands-on  
+Essentially dbt is designed to generate views and tables in the cloud datawarehouse in a simple way for the user.  
+By default, it will create a database called analytics, a schema that will be some sort of name of your account, and inside that, each model name will be the name of the view or table. By default, dbt creates views, but you can create tables by changing the settings, typically you change the dbt_project.yaml file, as in the example below:  
+  
+<img width="432" height="187" alt="image" src="https://github.com/user-attachments/assets/b2caa93c-0e22-420c-8fdc-43579445c081" />  
+  
+so in your dbt project, if you run the command `dbt run --<your_model.sql>`, it will actually create a view in Snowflake.  
+  
+Note how this fits in the whole data warehouse structure: it is a datamart *Analytics*, with one schema per analyst, and not ETL needed: these tables are not refreshed every night, this is out of the ETL issues that cause the process to fail or give errors.  
+  
+### Best practices  
+When you acquire data to the data warehouse (or from the data warehouse to dbt), you first want to build stage tables, which are:
+- 1:1 with the source table
+- have minimal transformation, i.e. change feet to meters, rename columns, change data format, but no more than that
+- then you have intermediate tables, which you want to hide from end users; here is where the bulk of the logic is
+- finally, you have the end table, which will be shared with the end user
 
 
    
