@@ -65,6 +65,7 @@ When you acquire data to the data warehouse (or from the data warehouse to dbt),
   - Should be built on staging models (not directly on sources)  
 - **Fact (`fct`)**  
 - **Dimension (`dim`)**  
+  These are the final tables or also the tables that represent Lego blocks that you or someone else can re-use, similar to code snippets.
 
   
    
