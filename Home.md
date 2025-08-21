@@ -35,7 +35,7 @@ By default, it will create a database called analytics, a schema that will be so
   
 <img width="432" height="187" alt="image" src="https://github.com/user-attachments/assets/b2caa93c-0e22-420c-8fdc-43579445c081" />  
   
-so in your dbt project, if you run the command `dbt run --<your_model.sql>`, it will actually create a view in Snowflake.  
+so in your dbt project, if you run the command `dbt run --select <your_model.sql>` or `dbt run -m <your_model.sql>`, it will actually create a view in Snowflake.  
   
 Note how this fits in the whole data warehouse structure: it is a datamart *Analytics*, with one schema per analyst, and not ETL needed: these tables are not refreshed every night, this is out of the ETL issues that cause the process to fail or give errors.  
   
