@@ -50,5 +50,33 @@ When you acquire data to the data warehouse (or from the data warehouse to dbt),
 - then you have intermediate tables, which you want to hide from end users; here is where the bulk of the logic is
 - finally, you have the end table, which will be shared with the end user
 
+### Naming convention and Data Model Layers in dbt
+
+- **Sources (src)**  
+  Refer to the raw table data that have been built in the warehouse through a loading process.  
+  *(We will cover configuring Sources in the Sources module.)*
+
+- **Staging (stg)**  
+  Models that are built directly on top of sources.  
+  - One-to-one relationship with source tables  
+  - Used for very light transformations to shape the data  
+  - Clean and standardize data before downstream transformations  
+  - *Typically materialized as views*
+
+- **Intermediate (int)**  
+  Models that exist between final fact and dimension tables.  
+  - Should be built on staging models (not directly on sources)  
+  - Leverage the cleaning done in staging
+
+- **Fact (fct)**  
+  Data that represents something that occurred or is occurring.  
+  - Examples: sessions, transactions, orders, stories, votes  
+  - Typically *skinny* and *long* tables
+
+- **Dimension (dim)**  
+  Data that represents a person, place, or thing.  
+  - Examples: customers, products, candidates, buildings, employees  
+
+> **Note:** The Fact and Dimension convention is based on previous normalized modeling techniques.
 
    
