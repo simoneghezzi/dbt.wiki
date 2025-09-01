@@ -100,7 +100,15 @@ In the same way that one wants to encapsulate the models' names using the *ref* 
 One side effect of this practice, is that **dbt can read the YAML file and create a lineage of your data**, which would not be possible otherwise (i.e. because dbt cannot read SQL code well enough).  
 Sources are defined in a YAML file, which is usually in the staging folder. It is best practice to put an underscore before the same, so the file appears at the top of all other models, and to start with *src*: i.e. `_src_jaffle_shop.yaml`  
 
-<img width="310" height="340" alt="image" src="https://github.com/user-attachments/assets/6c88cc98-b920-4b73-8b9a-c26d143e5b17" />
+<img width="310" height="340" alt="image" src="https://github.com/user-attachments/assets/6c88cc98-b920-4b73-8b9a-c26d143e5b17" />  
+  
+For small projects, you can write the YAML file manually, but for most projects this would not be realistic. There are packages that help automating this job.  
+
+You can also configure checks for the **freshness** of your data sources, assuming they contain a column like "created_at" or similar, telling when the table or column was last updated.
+
+
+
+
 
 
  
