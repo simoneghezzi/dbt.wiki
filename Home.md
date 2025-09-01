@@ -55,9 +55,9 @@ In case you want to materialize a model and all its downstream models: `dbt run 
   
 Note how this fits in the whole data warehouse structure: it is a datamart *Analytics*, with one schema per analyst, and no ETL needed (at least if you only use views): these tables are not refreshed every night as part of the official ETL process, but can be processed later or optionally run after the official ETL has completed. So this can stay out of the ETL issues that cause the process to fail or give errors.  
   
-### Shortcuts  
-- if you type __ (2 times underscore) you can access a bunch of shortcuts
-
+### Tips and Tricks  
+- In the file (SQL or YAML) if you type __ (2 times underscore) you can access a bunch of shortcuts
+- use dbt documentation by searching *dbt docs <your topic>* on google to access it. i.e. *dbt docs sources* withh give you documentation pages about sources.
 
 ### Best practices  
 When you acquire data to the data warehouse (or from the data warehouse to dbt):
@@ -94,11 +94,16 @@ Also, it is best practice to organize models into folders:
 - `marts` or `gold` for fact and dimension tables
 
 
-### Sources  
+### Sources ([docs](https://docs.getdbt.com/docs/build/sources))  
   
 In the same way that one wants to encapsulate the models' names using the *ref* function, we also want the same with source tables, i.e. those tables that we take as an input from the data warehouse. So in case the database, schema or table name gets changed, we only need to change the reference once. We do that using the **source function**.   
-One side effect of this practice, is that dbt can read the YAML file and create a lineage of your data, which would not be possible otherwise (i.e. because dbt cannot read SQL code well enough).  
+One side effect of this practice, is that **dbt can read the YAML file and create a lineage of your data**, which would not be possible otherwise (i.e. because dbt cannot read SQL code well enough).  
 Sources are defined in a YAML file, which is usually in the staging folder. It is best practice to put an underscore before the same, so the file appears at the top of all other models, and to start with *src*: i.e. `_src_jaffle_shop.yaml`  
+
+<img width="310" height="340" alt="image" src="https://github.com/user-attachments/assets/6c88cc98-b920-4b73-8b9a-c26d143e5b17" />
+
+
+ 
   
 
 
