@@ -74,7 +74,7 @@ When you acquire data to the data warehouse (or from the data warehouse to dbt):
 ### Naming convention and Data Model Layers in dbt
 - **Sources (`src`)**
   Refer to the raw table data that have been built in the warehouse through a loading process.  
-  *(We will cover configuring Sources in the Sources module.)*
+  This is a **YAML file** (not a SQL file like all other cases below) as it declares where the source tables are (database, schema, table names).
 - **Staging (`stg`)**
   Models that are built directly on top of sources.  
   - One-to-one relationship with source tables  
