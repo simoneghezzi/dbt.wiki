@@ -3,7 +3,7 @@
 dbt is a self-service data engineering tool for data analysts/ data scientists.
 It works with cloud data warehouses, so now that I've explored Snowflake, it seems the logical next step.
 
-It's a tool that allows analytics teams to perform data transformations, in SQL, in the (cloud) data warehouse.  
+It's a tool that allows analytics teams to perform data transformations, **in SQL or Python**, in the (cloud) data warehouse.  
 I like the idea of exploring a modern tool to perform that task, since in my 25 years of data analytics I have always missed a tool that allowed me to create my own data pipelines. I'm figuring out that this tool will not solve my problem, as it essentially does what data engineers normally do, and have access to do.  
 However, the semantic layer (we'll see it later) seems like a cool idea worth exploring.  
   
@@ -39,8 +39,8 @@ These *ref* and *source* functions also allow to keep track of lineage, as well 
 
   
 ### Semantic Layer  
-This was not in the original dbt product, but I find this innovation maybe the most interesting: dbt is working to build a semantic layer, that essentially allows you to create data models, metrics (= define KPIs) through .yaml files.  
-A data model is essentially a table, from which a user can play like in Tableau or in Excel pivot tables.  
+By definition, dbt uses YAML to configure a bunch of stuff, including metadata. A full semantic layer seems like the logical next step.  
+dbt is working to build a semantic layer, that essentially allows you to create data models (=multi-table datasets that can be queried by the end user i.e. in Tableau), metrics (= define KPIs) through .yaml files.  
 i.e. in the .yaml file, you configure the instructions to calculate revenues, or monthly active users. you then connect the dbt semantic layer to Excel, Tableau, Power BI or others, and the end user can slice and dice data independently, or a data analyst can build a new analysis, that will have revenues or active users consistent with the official definition and the official numbers.  
 This is a big deal, as I've seen many good analyses fail just because some misalignment with the official definition caused mistrust in the whole work.  
 
@@ -55,13 +55,21 @@ In case you want to materialize a model and all its downstream models: `dbt run 
   
 Note how this fits in the whole data warehouse structure: it is a datamart *Analytics*, with one schema per analyst, and no ETL needed (at least if you only use views): these tables are not refreshed every night as part of the official ETL process, but can be processed later or optionally run after the official ETL has completed. So this can stay out of the ETL issues that cause the process to fail or give errors.  
   
+### Shortcuts  
+- if you type __ (2 times underscore) you can access a bunch of shortcuts
+
+
 ### Best practices  
 When you acquire data to the data warehouse (or from the data warehouse to dbt):
 - you first want to build **stage tables**, which are:
   - 1:1 with the source table
   - have minimal transformation, i.e. change feet to meters, rename columns, change data format, but no more than that
-- then you have **intermediate tables**, which you want to hide from end users; here is where the bulk of the logic is
-- finally, you have the **end table** (typically **fact or dimension**), which will be shared with the end user
+  - these should normally be materialized as **views**
+- then you have **intermediate tables**, which you want to hide from end users; here is where the bulk of the logic is; no indication from the course, but I would say, also **views**.
+- finally, you have the **end table** (typically **fact or dimension**), which will be shared with the end user. these could be **tables**, as much smaller data, and the user gets a nice experience since results come back very fast.  
+  
+<img width="220" height="130" alt="image" src="https://github.com/user-attachments/assets/0ef9b358-71d7-4240-9dd2-dd4ad8229f60" />
+  
 
 ### Naming convention and Data Model Layers in dbt
 - **Sources (`src`)**
@@ -85,4 +93,14 @@ Also, it is best practice to organize models into folders:
 - `intermediate` or `silver`
 - `marts` or `gold` for fact and dimension tables
 
-   
+
+### Sources  
+  
+In the same way that one wants to encapsulate the models' names using the *ref* function, we also want the same with source tables, i.e. those tables that we take as an input from the data warehouse. So in case the database, schema or table name gets changed, we only need to change the reference once. We do that using the **source function**.   
+One side effect of this practice, is that dbt can read the YAML file and create a lineage of your data, which would not be possible otherwise (i.e. because dbt cannot read SQL code well enough).  
+Sources are defined in a YAML file, which is usually in the staging folder. It is best practice to put an underscore before the same, so the file appears at the top of all other models, and to start with *src*: i.e. `_src_jaffle_shop`  
+  
+
+
+  
+ 
