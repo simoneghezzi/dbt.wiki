@@ -22,14 +22,19 @@ It organizes sql files into **models** and models into **projects**.
   
 **A model is essentially the sql code to define a table or a view**.  
   
-The last thing worth mentioning in the core functionalities of dbt, is the junja piece:  
+The last thing worth mentioning in the core functionalities of dbt, is the jinja piece:  
 **Jinja behaves similarly to Python's f-strings, allowing you dynamic components in an SQL code.**  
   
-i.e. `SELECT * FROM {{ ref('my_table')}}`  
+i.e.  
+- `SELECT * FROM {{ ref('my_model')}}`  
+- `SELECT * FROM {{ source('my_source', 'my_table')}}`  
   
-This ref function also allows to keep track of the lineage, as well as make my code portable, since if someone else will run it, it will take their account name, database name, etc.  
+<img width="320" height="240" alt="image" src="https://github.com/user-attachments/assets/f0062aa7-787a-4f86-97b9-478ddfb17f9b" />
+ 
+    
+These *ref* and *source* functions also allow to keep track of lineage, as well as make my code portable, since if someone else will run it, *ref* will take their account name, database name, etc. while *source* allows you, if database, schema or table names change, to change it only in one place in a YAML file.
   
-<img width="960" height="540" alt="image" src="https://github.com/user-attachments/assets/2b6c3aad-308a-4449-a725-2a435423725c" />
+<img width="480" height="270" alt="image" src="https://github.com/user-attachments/assets/2b6c3aad-308a-4449-a725-2a435423725c" />
 
 
   
@@ -48,14 +53,15 @@ By default, it will create a database called analytics, a schema that will be so
 so in your dbt project, if you run the command `dbt run --select <your_model.sql>` or `dbt run -m <your_model.sql>`, it will actually create a view in Snowflake.  
 In case you want to materialize a model and all its downstream models: `dbt run --select dim_customers+`  
   
-Note how this fits in the whole data warehouse structure: it is a datamart *Analytics*, with one schema per analyst, and not ETL needed: these tables are not refreshed every night, this is out of the ETL issues that cause the process to fail or give errors.  
+Note how this fits in the whole data warehouse structure: it is a datamart *Analytics*, with one schema per analyst, and no ETL needed (at least if you only use views): these tables are not refreshed every night as part of the official ETL process, but can be processed later or optionally run after the official ETL has completed. So this can stay out of the ETL issues that cause the process to fail or give errors.  
   
 ### Best practices  
-When you acquire data to the data warehouse (or from the data warehouse to dbt), you first want to build stage tables, which are:
-- 1:1 with the source table
-- have minimal transformation, i.e. change feet to meters, rename columns, change data format, but no more than that
-- then you have intermediate tables, which you want to hide from end users; here is where the bulk of the logic is
-- finally, you have the end table, which will be shared with the end user
+When you acquire data to the data warehouse (or from the data warehouse to dbt):
+- you first want to build **stage tables**, which are:
+  - 1:1 with the source table
+  - have minimal transformation, i.e. change feet to meters, rename columns, change data format, but no more than that
+- then you have **intermediate tables**, which you want to hide from end users; here is where the bulk of the logic is
+- finally, you have the **end table** (typically **fact or dimension**), which will be shared with the end user
 
 ### Naming convention and Data Model Layers in dbt
 - **Sources (`src`)**
