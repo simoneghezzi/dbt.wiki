@@ -17,7 +17,7 @@ However, the semantic layer (we'll see it later) seems like a cool idea worth ex
 As mentioned, it allows SQL data transformation within the DWH (see the T in ELT or in ETLT).  
 It does so by connecting to cloud datawarehouses (i.e. the big 4, Snowflake, BigQuery, Redshift, Synapse, and others), or to cloud storage (S3, etc.) and using it to store data and execute transformations.  
 dbt also connects to GitHub/GitLab, where the code is saved and versioned.  
-**So data sits in the data warehouse and code sits in git.** dbt sits in-between, offers a coding UI, similar to vscode / github / gitlab.  
+**So data sits in the data warehouse or cloud storage, and code sits in git.** dbt sits in-between, offers a coding UI, similar to vscode / github / gitlab.  
 It organizes sql files into **models** and models into **projects**.  
   
 **A model is essentially the sql code to define a table or a view**.  
