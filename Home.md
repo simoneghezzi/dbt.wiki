@@ -102,7 +102,15 @@ Sources are defined in a YAML file, which is usually in the staging folder. It i
 
 <img width="310" height="340" alt="image" src="https://github.com/user-attachments/assets/6c88cc98-b920-4b73-8b9a-c26d143e5b17" />  
   
-For small projects, you can write the YAML file manually, but for most projects this would not be realistic. There are packages that help automating this job.  
+For small projects, you can write the YAML file manually, but for most projects this would not be realistic. There are packages that help automating this job:
+- Go to `hub.getdbt.com` and find a package called **codegen**
+- Create a packages.yml file in your project and populate it with the text provided
+- Run the install command provided (`dbt deps` in this case)
+- you now can use several commands indicated in the package page, i.e. `{{ codegen.generate_source(schema_name= 'jaffle_shop', database_name= 'raw') }}`
+- Click *Compile*, it will generate the YAML text that you can then copy to the YAML _src file of your project.   
+  
+From the source files, you can click on the `Generate model` buttons, which will automatically generate the staging files with the same charachteristics as those that we have created in the previous exercises. The only thing to add is the transformations that might be needed.
+
 
 You can also configure checks for the **freshness** of your data sources, assuming they contain a column like "created_at" or similar, telling when the table or column was last updated.
 
