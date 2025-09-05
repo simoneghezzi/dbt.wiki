@@ -128,7 +128,16 @@ These tests can be configured by adding a YAML file in the folder where my model
   
 dbt recommends to have unique and not_null for all primary keys.  
   
-- **Singular**: can be written in a separate sql file saved in the tests folder, or taken from package [dbt_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/) and [dbt_expectations](https://hub.getdbt.com/metaplane/dbt_expectations/latest/). i.e. validate phone numbers or emails.  
+- **Singular**: 
+  - can be written in a separate sql file saved in the tests folder, or taken from package [dbt_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/) and [dbt_expectations](https://hub.getdbt.com/metaplane/dbt_expectations/latest/). i.e. validate phone numbers or emails.  
+  - The way to write a test is to find rows that *violate*  your test. if the test query returns any row, the test fails.
+  - Course *Advanced testing with Junja and macros* covers this topic.
+
+dbt commands:  
+- Execute `dbt test` to run all generic and singular tests in your project.
+- Execute `dbt test --select test_type:generic` to run only generic tests in your project.
+- Execute `dbt test --select test_type:singular` to run only singular tests in your project.
+- Execute i.e. `dbt test --select assert_positive_total_for_payments' to run only tests related to this test file or model
   
 
   
