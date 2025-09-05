@@ -115,6 +115,7 @@ From the source files, you can click on the `Generate model` buttons, which will
 You can also configure checks for the **freshness** of your data sources, assuming they contain a column like "created_at" or similar, telling when the table or column was last updated.  
   
 ### Tests  
+You can run tests on your **models** and also on your **sources**.  
 dbt has 2 types of tests, that you can call by running command `dbt test`:  
 - **Generic tests**: 4 built-in, broad usage, can be mentioned in the YAML file:
   - `unique`
@@ -134,10 +135,21 @@ dbt recommends to have unique and not_null for all primary keys.
   - Course *Advanced testing with Junja and macros* covers this topic.
 
 dbt commands:  
-- Execute `dbt test` to run all generic and singular tests in your project.
-- Execute `dbt test --select test_type:generic` to run only generic tests in your project.
-- Execute `dbt test --select test_type:singular` to run only singular tests in your project.
-- Execute i.e. `dbt test --select assert_positive_total_for_payments' to run only tests related to this test file or model
+
+- Execute `dbt test` to run all generic and singular tests in your project
+- Execute i.e. `dbt test --select assert_positive_total_for_payments' to run only tests related to a single model or test file
+- Execute `dbt test --select test_type:generic` to run only generic tests in your project
+- Execute `dbt test --select test_type:singular` to run only singular tests in your project
+- Execute `dbt test --select source:*` to run tests on your sources
+
+So we know that  
+- `dbt run` creates the models  
+- `dbt test` tests them  
+  
+but we want to test each step before building the whole pipeline.  
+- `dbt build` does esxactly that: it test sources, then runs the first step, i.e. staging, test it, then the second step, test it, etc.  
+It also does `dbt seed` and `dbt snapshot`, which we'll see later.  
+
   
 
   
