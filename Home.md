@@ -149,7 +149,10 @@ So we know that
 but we want to test each step before building the whole pipeline.  
 - `dbt build` does esxactly that: it test sources, then runs the first step, i.e. staging, test it, then the second step, test it, etc.  
 It also does `dbt seed` and `dbt snapshot`, which we'll see later.  
-
+  
+### Documentation  
+  
+start here
   
 
   
