@@ -128,7 +128,7 @@ These tests can be configured by adding a YAML file in the folder where my model
   
 dbt recommends to have unique and not_null for all primary keys.  
   
-- **Singular**: can be written in a separate sql file saved in the tests folder, or taken from package [dbt_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/) and [dbt_expectations](https://hub.getdbt.com/dbt-labs/dbt_expectations/latest/). i.e. validate phone numbers or emails.  
+- **Singular**: can be written in a separate sql file saved in the tests folder, or taken from package [dbt_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/) and [dbt_expectations](https://hub.getdbt.com/metaplane/dbt_expectations/latest/). i.e. validate phone numbers or emails.  
   
 
   
