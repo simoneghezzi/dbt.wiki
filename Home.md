@@ -115,16 +115,22 @@ From the source files, you can click on the `Generate model` buttons, which will
 You can also configure checks for the **freshness** of your data sources, assuming they contain a column like "created_at" or similar, telling when the table or column was last updated.  
   
 ### Tests  
-dbt has 2 types:
+dbt has 2 types of tests, that you can call by running command `dbt test`:  
 - **Generic tests**: 4 built-in, broad usage, can be mentioned in the YAML file:
   - `unique`
   - `not_null`
   - `accepted_values`: list of accepted discrete values, i.e. "cash", "credit card" etc.
   - `relationships`: checks referential integrity = checks if values in a column have corresponding value in corresponding dim table
+  
+<img width="443" height="400" alt="image" src="https://github.com/user-attachments/assets/199f6f6e-8837-4afd-a36b-e3c3f974b3af" />
+  
+dbt recommends to have unique and not_null for all primary keys.  
+  
+- **Singular**: can be written in a separate sql file saved in the tests folder, or taken from package [dbt_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/). i.e. validate phone numbers or emails.  
+  
 
-dbt recommends to have unique and not_null for all primary keys.
+  
 
-- **Singular**: can be written in a separate sql file saved in the tests folder, or taken from package (dbt_utils)[https://hub.getdbt.com/dbt-labs/dbt_utils/latest/] 
 
 
 
