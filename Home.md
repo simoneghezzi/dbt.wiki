@@ -112,7 +112,19 @@ For small projects, you can write the YAML file manually, but for most projects 
 From the source files, you can click on the `Generate model` buttons, which will automatically generate the staging files with the same charachteristics as those that we have created in the previous exercises. The only thing to add is the transformations that might be needed.
 
 
-You can also configure checks for the **freshness** of your data sources, assuming they contain a column like "created_at" or similar, telling when the table or column was last updated.
+You can also configure checks for the **freshness** of your data sources, assuming they contain a column like "created_at" or similar, telling when the table or column was last updated.  
+  
+### Tests  
+dbt has 2 types:
+- **Generic tests**: 4 built-in, broad usage, can be mentioned in the YAML file:
+  - `unique`
+  - `not_null`
+  - `accepted_values`: list of accepted discrete values, i.e. "cash", "credit card" etc.
+  - `relationships`: checks referential integrity = checks if values in a column have corresponding value in corresponding dim table
+
+dbt recommends to have unique and not_null for all primary keys.
+
+- **Singular**: can be written in a separate sql file saved in the tests folder, or taken from package (dbt_utils)[https://hub.getdbt.com/dbt-labs/dbt_utils/latest/] 
 
 
 
