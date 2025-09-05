@@ -122,11 +122,13 @@ dbt has 2 types of tests, that you can call by running command `dbt test`:
   - `accepted_values`: list of accepted discrete values, i.e. "cash", "credit card" etc.
   - `relationships`: checks referential integrity = checks if values in a column have corresponding value in corresponding dim table
   
+These tests can be configured by adding a YAML file in the folder where my models sit. Remember to always name such YAML files with an underscore first, in order to be easily found: i.e. *_stg_jaffle_shop.yml*  
+  
 <img width="443" height="400" alt="image" src="https://github.com/user-attachments/assets/199f6f6e-8837-4afd-a36b-e3c3f974b3af" />
   
 dbt recommends to have unique and not_null for all primary keys.  
   
-- **Singular**: can be written in a separate sql file saved in the tests folder, or taken from package [dbt_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/). i.e. validate phone numbers or emails.  
+- **Singular**: can be written in a separate sql file saved in the tests folder, or taken from package [dbt_utils](https://hub.getdbt.com/dbt-labs/dbt_utils/latest/) and [dbt_expectations](https://hub.getdbt.com/dbt-labs/dbt_expectations/latest/). i.e. validate phone numbers or emails.  
   
 
   
