@@ -160,11 +160,17 @@ As a conclusion, tests, like sources, are defined through dedicated YAML files. 
   - source description, same but for sources
   - column description, i.e. what the column represents, explain calculations, and what specific values represent
   
+Finally, for longer descriptions, where you would make the YAML file difficult to read, you have the option to reference a docs markdown file, as follows:
 
+- You create a docs markdown file in the same folder as your model, i.e. *jaffle_shop_docs.md*  
+- You name a specific doc using this synthax below:  
+   
+<img width="605" height="287" alt="image" src="https://github.com/user-attachments/assets/46285242-d0e0-445b-8030-e75cebcdde63" />  
   
-
-
-
+- You reference it as follows:  
+  
+<img width="436" height="237" alt="image" src="https://github.com/user-attachments/assets/814d32c8-e31d-4531-8deb-7a383bf84900" />
+  
 
 
 
