@@ -187,6 +187,10 @@ dbt Copilot can help you by generating automatic documentation, which is decent,
 - first_name --> first name of the customer
 - but more useful: **if I describe a column in the source or staging model, it will also describe it in downstream models**, and possible the other way around, if I describe a column in the final model, it might describe it upstream.   
   
+### Deployment  
+  
+
+  
 
 
 
