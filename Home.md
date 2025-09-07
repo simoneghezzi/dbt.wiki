@@ -64,6 +64,7 @@ It starts from the main branch, and if you want to make changes, it requires you
 ### Tips and Tricks  
 - In the file (SQL or YAML) if you type __ (2 times underscore) you can access a bunch of shortcuts
 - use dbt documentation by searching *dbt docs <your topic>* on google to access it. i.e. *dbt docs sources* withh give you documentation pages about sources.
+- YAML files are easy to read for a human, but not easy to write, because of strict indentation + key-value pair rules. Send to chatgpt for easy corrections.
 
 ### Best practices  
 When you acquire data to the data warehouse (or from the data warehouse to dbt):
