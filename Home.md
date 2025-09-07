@@ -152,7 +152,11 @@ It also does `dbt seed` and `dbt snapshot`, which we'll see later.
   
 ### Documentation  
   
-start here
+- We saw how dbt builds a lineage DAG based on `{{ ref() }}` and `{{ source () }}` macros
+- You can also add descriptions in your YAML files, at 3 levels:
+  - model description, i.e. purpose, granularity
+  - source description, same but for sources
+  - column description, i.e. what the column represents, explain calculations, and what specific values represent
   
 
   
