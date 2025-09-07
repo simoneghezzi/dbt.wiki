@@ -154,8 +154,10 @@ So we know that
 - `dbt test` tests them  
   
 but we want to test each step before building the whole pipeline.  
-- `dbt build` does esxactly that: it test sources, then runs the first step, i.e. staging, test it, then the second step, test it, etc.  
+- `dbt build` does exactly that: it test sources, then runs the first step, i.e. staging, test it, then the second step, test it, etc.  
 It also does `dbt seed` and `dbt snapshot`, which we'll see later.  
+  
+`dbt build` = `dbt run` + `dbt test`  
   
 As a conclusion, tests, like sources, are defined through dedicated YAML files. In these same YAML files, we will also write the documentation of our project.  
   
@@ -189,8 +191,10 @@ dbt Copilot can help you by generating automatic documentation, which is decent,
   
 ### Deployment  
   
+So far we've developed, now we start with the Ops part. Deployment allows you to run your project automatically on a schedule that you define.
+1. Orchestration --> Environments --> Create Environment --> Deployment (name it i.e. 'Production') --> using i.e. your Snowflake account
+2. Orchestration --> Jobs --> Deploy job (name it i.e. 'Daily run', or indicate what is running if a subset only) --> dbt build
 
-  
 
 
 
