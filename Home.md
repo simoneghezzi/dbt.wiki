@@ -44,7 +44,7 @@ dbt is working to build a semantic layer, that essentially allows you to create 
 i.e. in the .yaml file, you configure the instructions to calculate revenues, or monthly active users. you then connect the dbt semantic layer to Excel, Tableau, Power BI or others, and the end user can slice and dice data independently, or a data analyst can build a new analysis, that will have revenues or active users consistent with the official definition and the official numbers.  
 This is a big deal, as I've seen many good analyses fail just because some misalignment with the official definition caused mistrust in the whole work.  
 
-### Hands-on  
+### Under the hood: data warehouse 
 Essentially dbt is designed to generate views and tables in the cloud datawarehouse in a simple way for the user.  
 By default, it will create a database called analytics, a schema that will be some sort of name of your account, and inside that, each model name will be the name of the view or table. By default, dbt creates views, but you can create tables by changing the settings, typically you change the dbt_project.yaml file, as in the example below:  
   
@@ -54,6 +54,12 @@ so in your dbt project, if you run the command `dbt run --select <your_model.sql
 In case you want to materialize a model and all its downstream models: `dbt run --select dim_customers+`  
   
 Note how this fits in the whole data warehouse structure: it is a datamart *Analytics*, with one schema per analyst, and no ETL needed (at least if you only use views): these tables are not refreshed every night as part of the official ETL process, but can be processed later or optionally run after the official ETL has completed. So this can stay out of the ETL issues that cause the process to fail or give errors.  
+  
+
+### Under the hood: git  
+  
+In git, you can choose to host it on dbt or on github/gitlab.  
+It starts from the main branch, and if you want to make changes, it requires you to create a new branch. Once your branch is ready, you can merge to main and then deployed.  
   
 ### Tips and Tricks  
 - In the file (SQL or YAML) if you type __ (2 times underscore) you can access a bunch of shortcuts
@@ -171,6 +177,16 @@ Finally, for longer descriptions, where you would make the YAML file difficult t
   
 <img width="436" height="237" alt="image" src="https://github.com/user-attachments/assets/814d32c8-e31d-4531-8deb-7a383bf84900" />
   
+- This will make the content **readable in the catalog file**  
+  
+The same you can do for sources, where you can describe database, schema, tables and columns.
+One best practice here is to indicate **"raw"** for all tables that represent the initial state of a table or a concept (customers, orders, etc) **before any transformation** is applied by your model.  
+  
+dbt Copilot can help you by generating automatic documentation, which is decent, not bad, especially for obvious documentation like:   
+- first_name --> first name of the customer
+- but more useful: **if I describe a column in the source or staging model, it will also describe it in downstream models**, and possible the other way around, if I describe a column in the final model, it might describe it upstream.   
+  
+
 
 
 
