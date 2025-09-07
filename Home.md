@@ -32,7 +32,7 @@ i.e.
 <img width="320" height="240" alt="image" src="https://github.com/user-attachments/assets/f0062aa7-787a-4f86-97b9-478ddfb17f9b" />
  
     
-These *ref* and *source* functions also allow to keep track of lineage, as well as make my code portable, since if someone else will run it, *ref* will take their account name, database name, etc. while *source* allows you, if database, schema or table names change, to change it only in one place in a YAML file.
+These *ref* and *source* functions also allow to keep track of **lineage**, as well as make my code portable, since if someone else will run it, *ref* will take their account name, database name, etc. while *source* allows you, if database, schema or table names change, to change it only in one place in a YAML file.
   
 <img width="480" height="270" alt="image" src="https://github.com/user-attachments/assets/2b6c3aad-308a-4449-a725-2a435423725c" />
 
@@ -103,7 +103,7 @@ Sources are defined in a YAML file, which is usually in the staging folder. It i
 <img width="310" height="340" alt="image" src="https://github.com/user-attachments/assets/6c88cc98-b920-4b73-8b9a-c26d143e5b17" />  
   
 For small projects, you can write the YAML file manually, but for most projects this would not be realistic. There are packages that help automating this job:
-- Go to `hub.getdbt.com` and find a package called **codegen**
+- Go to [hub.getdbt.com](https://hub.getdbt.com) and find a package called **codegen**
 - Create a packages.yml file in your project and populate it with the text provided
 - Run the install command provided (`dbt deps` in this case)
 - you now can use several commands indicated in the package page, i.e. `{{ codegen.generate_source(schema_name= 'jaffle_shop', database_name= 'raw') }}`
@@ -149,6 +149,8 @@ So we know that
 but we want to test each step before building the whole pipeline.  
 - `dbt build` does esxactly that: it test sources, then runs the first step, i.e. staging, test it, then the second step, test it, etc.  
 It also does `dbt seed` and `dbt snapshot`, which we'll see later.  
+  
+As a conclusion, tests, like sources, are defined through dedicated YAML files. In these same YAML files, we will also write the documentation of our project.  
   
 ### Documentation  
   
