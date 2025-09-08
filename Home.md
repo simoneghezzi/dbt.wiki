@@ -10,8 +10,9 @@ However, the semantic layer (we'll see it later) seems like a cool idea worth ex
   ###
 
   ### Certification and Courses:  
-  - [dbt certified developer](https://learn.getdbt.com/learning-paths/dbt-certified-developer)
+  - [dbt certified developer](https://learn.getdbt.com/learning-paths/dbt-certified-developer)  
   
+Courses:  
   - [dbt fundamentals](https://learn.getdbt.com/courses/dbt-fundamentals)  
   - [semantic layer](https://learn.getdbt.com/learn/course/semantic-layer/)  
   - [Jinja macros and packages](https://learn.getdbt.com/learn/course/jinja-macros-and-packages/welcome-5min/welcome) 
