@@ -1,10 +1,6 @@
-### dbt notes
-
-
+These are my notes from the dbt courses.  
   
-  ###
-
-  ### Certification and Courses:  
+Certifications:  
   - [dbt certified developer](https://learn.getdbt.com/learning-paths/dbt-certified-developer)  
   
 Courses:  
