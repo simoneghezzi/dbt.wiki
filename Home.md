@@ -10,7 +10,10 @@ However, the semantic layer (we'll see it later) seems like a cool idea worth ex
   ### Courses:  
   - [dbt fundamentals](https://learn.getdbt.com/courses/dbt-fundamentals)  
   - [semantic layer](https://learn.getdbt.com/learn/course/semantic-layer/)  
-  - [Jinja and macros](https://learn.getdbt.com/learn/course/jinja-macros-and-packages/welcome-5min/welcome)  
+  - [Jinja and macros](https://learn.getdbt.com/learn/course/jinja-macros-and-packages/welcome-5min/welcome) 
+  - Advanced
+  - Exposure
+  - Snapshot 
   
   
 ### So what does dbt do?  
@@ -194,6 +197,11 @@ dbt Copilot can help you by generating automatic documentation, which is decent,
 So far we've developed, now we start with the Ops part. Deployment allows you to run your project automatically on a schedule that you define.
 1. Orchestration --> Environments --> Create Environment --> Deployment (name it i.e. 'Production') --> using i.e. your Snowflake account
 2. Orchestration --> Jobs --> Deploy job (name it i.e. 'Daily run', or indicate what is running if a subset only) --> dbt build
+
+You also define the schedule and other details. When finished, you can test-run manually and read the logs with the results.  
+The best place to monitor your automations is the **dbt catalog**: it shows you all your projects, models, lineage, stats un last runs, documentation, recommendations, etc.   
+ 
+
 
 
 
