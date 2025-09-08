@@ -7,13 +7,20 @@ It's a tool that allows analytics teams to perform data transformations, **in SQ
 I like the idea of exploring a modern tool to perform that task, since in my 25 years of data analytics I have always missed a tool that allowed me to create my own data pipelines. I'm figuring out that this tool will not solve my problem, as it essentially does what data engineers normally do, and have access to do.  
 However, the semantic layer (we'll see it later) seems like a cool idea worth exploring.  
   
-  ### Courses:  
+  ###
+
+  ### Certification and Courses:  
+  - [dbt certified developer](https://learn.getdbt.com/learning-paths/dbt-certified-developer)
+  
   - [dbt fundamentals](https://learn.getdbt.com/courses/dbt-fundamentals)  
   - [semantic layer](https://learn.getdbt.com/learn/course/semantic-layer/)  
-  - [Jinja and macros](https://learn.getdbt.com/learn/course/jinja-macros-and-packages/welcome-5min/welcome) 
+  - [Jinja macros and packages](https://learn.getdbt.com/learn/course/jinja-macros-and-packages/welcome-5min/welcome) 
+  - [Materialization fundamentals](https://learn.getdbt.com/courses/materializations-fundamentals)
   - Advanced
   - Exposure
   - Snapshot 
+  - [Analyses and seeds](https://learn.getdbt.com/courses/analyses-and-seeds)
+  - [Refactoring SQL for modularity](https://learn.getdbt.com/courses/refactoring-sql-for-modularity)
   
   
 ### So what does dbt do?  
@@ -195,11 +202,13 @@ dbt Copilot can help you by generating automatic documentation, which is decent,
 ### Deployment  
   
 So far we've developed, now we start with the Ops part. Deployment allows you to run your project automatically on a schedule that you define.
-1. Orchestration --> Environments --> Create Environment --> Deployment (name it i.e. 'Production') --> using i.e. your Snowflake account
-2. Orchestration --> Jobs --> Deploy job (name it i.e. 'Daily run', or indicate what is running if a subset only) --> dbt build
-
-You also define the schedule and other details. When finished, you can test-run manually and read the logs with the results.  
-The best place to monitor your automations is the **dbt catalog**: it shows you all your projects, models, lineage, stats un last runs, documentation, recommendations, etc.   
+1. Orchestration --> Environments --> Create Environment --> Deployment (name it i.e. 'Production') --> using i.e. your Snowflake account  
+2. Orchestration --> Jobs --> Deploy job (name it i.e. 'Daily run', or indicate what is running if a subset only) --> dbt build  
+You also define the schedule and other details.  
+When finished, you can test-run manually and read the logs with the results.  
+The best place to monitor your automations is the **dbt catalog**: it shows you all your projects, models, lineage, stats un last runs, documentation, recommendations, stats, etc.  
+One cool feature is that it tells you which models have been consumed the most, i.e. tracks Snowflake queries using your output tables, + tracks exposure of your models, i.e. in dashboards.  
+   
  
 
 
