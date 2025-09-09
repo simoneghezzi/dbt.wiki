@@ -7,12 +7,13 @@ Courses:
   - [dbt fundamentals](https://learn.getdbt.com/courses/dbt-fundamentals) + [notes](https://github.com/simoneghezzi/dbt/wiki/dbt-Fundamentals) 
   - [semantic layer](https://learn.getdbt.com/learn/course/semantic-layer/)  
   - [Jinja macros and packages](https://learn.getdbt.com/learn/course/jinja-macros-and-packages/welcome-5min/welcome) 
+  - [Refactoring SQL for modularity](https://learn.getdbt.com/courses/refactoring-sql-for-modularity)
   - [Materialization fundamentals](https://learn.getdbt.com/courses/materializations-fundamentals)
+  - [Analyses and seeds](https://learn.getdbt.com/courses/analyses-and-seeds)
   - Advanced
   - Exposure
   - Snapshot 
-  - [Analyses and seeds](https://learn.getdbt.com/courses/analyses-and-seeds)
-  - [Refactoring SQL for modularity](https://learn.getdbt.com/courses/refactoring-sql-for-modularity)
+
   
   
 
