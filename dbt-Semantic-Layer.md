@@ -28,22 +28,23 @@ semantic_models:
 
 
 # note how metrics and semantic models stay separate
-    metrics:
-      - name: order_count
-        type: simple
-        type_params:
-          measure: order_count
+metrics:
+  - name: order_count
+    type: simple
+    type_params:
+      measure: order_count
 
-      - name: order_amount
-        type: simple
-        type_params:
-          measure: order_amount
+  - name: order_amount
+    type: simple
+    type_params:
+      measure: order_amount
 
-      - name: average_order_value
-        type: ratio
-        type_params:
-          numerator: order_amount
-          denominator: order_count
+  - name: average_order_value
+    label: Average Order Value
+    type: ratio
+    type_params:
+      numerator: order_amount
+      denominator: order_count
 ```
 
 
