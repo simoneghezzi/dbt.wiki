@@ -43,8 +43,8 @@ metrics:
     label: Average Order Value
     type: ratio
     type_params:
-      numerator: order_amount
-      denominator: order_count
+      numerator: order_amount  # this is the metric name, not the measure and not the column name in the model
+      denominator: order_count  # this is the metric name, not the measure and not the column name in the model
 ```
 
 
