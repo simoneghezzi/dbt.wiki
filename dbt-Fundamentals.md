@@ -90,6 +90,10 @@ When you acquire data to the data warehouse (or from the data warehouse to dbt):
 - **Dimension (`dim`)**  
   These are the final tables or also the tables that represent Lego blocks that you or someone else can re-use, similar to code snippets.  
   
+How do I tell if a table is `fact` or `dim`?
+- one row is some object --> `dim`  
+- one row is an event --> `fact`  
+  
 Also, it is best practice to organize models into folders:
 - `staging` or `bronze` for staging files
 - `intermediate` or `silver`
